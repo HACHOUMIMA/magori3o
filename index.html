@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magori3o – ذكاء اصطناعي بدون إنترنت</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#101733;--mute:#5d6685;--line:#d9deee;--ac:#4b4be8;--acink:#fff;--warn:#e8a317;--ok:#1f9d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1226;--card:#161d3a;--ink:#e9ecfb;--mute:#97a0c4;--line:#27305a;--ac:#8484ff;--acink:#0d1226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1226;--card:#161d3a;--ink:#e9ecfb;--mute:#97a0c4;--line:#27305a;--ac:#8484ff;--acink:#0d1226;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Tajawal,Tahoma,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;max-width:860px;margin:auto}
+.logo{font-weight:800;font-size:26px;letter-spacing:.5px;direction:ltr}
+.logo b{color:var(--ac)}
+.badge{margin-inline-start:auto;font-size:13px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.off .dot{background:var(--warn)}
+nav{display:flex;gap:4px;max-width:860px;margin:auto;padding:0 14px;overflow-x:auto}
+nav button{flex:1;white-space:nowrap;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:500 15px Tajawal,sans-serif;padding:10px 8px;cursor:pointer}
+nav button.on{color:var(--ink);border-color:var(--ac);font-weight:800}
+main{max-width:860px;margin:auto;padding:16px 14px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:19px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+textarea{min-height:120px;resize:vertical}
+button.b{background:var(--ac);color:var(--acink);border:0;border-radius:10px;padding:10px 18px;font:800 15px Tajawal,sans-serif;cursor:pointer}
+button.g{background:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:500 14px Tajawal,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hide{display:none}
+#log{display:flex;flex-direction:column;gap:10px;min-height:260px;margin-bottom:12px}
+.m{max-width:92%;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.m.u{align-self:flex-start;background:var(--ac);color:var(--acink);border-color:var(--ac)}
+.m small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+.m img,.it img{max-width:140px;max-height:110px;border-radius:8px;margin:6px 6px 0 0;object-fit:cover}
+.ask{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+.ask input{margin:0}
+.it{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.it:first-child{border:0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 9px;margin-inline-end:4px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:10px;padding:10px}
+.stats b{display:block;font-size:24px;color:var(--ac)}
+.hint{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Magori<b>3</b>o</div>
+  <div class="badge" id="net"><span class="dot"></span><span id="netT">متصل</span></div>
+</header>
+<nav id="nav">
+  <button data-t="chat" class="on">اسألني</button>
+  <button data-t="teach">علّمني</button>
+  <button data-t="lib">ذاكرتي</button>
+  <button data-t="tools">أدوات</button>
+</nav>
+<main>
+<section id="chat">
+  <div id="log"></div>
+  <div class="row" style="margin-bottom:10px">
+    <button class="g" id="quiz">🎯 اختبرني</button>
+    <button class="g" id="rnd">🎲 اعرض لي شيئاً</button>
+    <button class="g" id="clr">مسح المحادثة</button>
+  </div>
+  <form class="ask" id="askF" onsubmit="return false"><input id="q" placeholder="اسألني عن أي شيء علّمتني إياه…" autocomplete="off"><button class="b" id="go">إرسال</button></form>
+</section>
+
+<section id="teach" class="hide">
+  <div class="card">
+    <h2>تعليم نص</h2>
+    <input id="tt" placeholder="العنوان (مثلاً: عاصمة فرنسا)">
+    <textarea id="tc" placeholder="اكتب المعلومة أو الصق نصاً طويلاً…"></textarea>
+    <input id="tg" placeholder="وسوم مفصولة بفاصلة (اختياري)">
+    <div class="row"><button class="b" id="addT">حفظ في الذاكرة</button>
+    <label class="g" style="cursor:pointer">📄 رفع ملف نصي<input type="file" id="fl" accept=".txt,.md,.csv,.json,.html" multiple class="hide"></label></div>
+  </div>
+  <div class="card">
+    <h2>تعليم صورة</h2>
+    <input id="it" placeholder="اسم الصورة">
+    <textarea id="id" style="min-height:80px" placeholder="صف الصورة بالكلمات؛ بهذا الوصف سأتعرف عليها وأعرضها لك دون إنترنت"></textarea>
+    <div class="row"><label class="g" style="cursor:pointer">🖼️ اختر صورة<input type="file" id="im" accept="image/*" class="hide"></label><span class="hint" id="imN">لم تُختر صورة</span></div>
+    <div style="margin-top:10px"><button class="b" id="addI">حفظ الصورة</button></div>
+  </div>
+  <p class="hint" id="msg"></p>
+</section>
+
+<section id="lib" class="hide">
+  <div class="card"><input id="fs" placeholder="ابحث في ذاكرتي…" style="margin:0"></div>
+  <div class="card" id="list"></div>
+</section>
+
+<section id="tools" class="hide">
+  <div class="card"><h2>ذاكرتي بالأرقام</h2><div class="stats"><div><b id="sN">0</b>معلومة</div><div><b id="sI">0</b>صورة</div><div><b id="sW">0</b>كلمة</div></div></div>
+  <div class="card"><h2>العمل بدون إنترنت فعلاً</h2>
+    <p class="hint">بياناتك تُحفظ داخل متصفحك. لتفتح Magori3o بلا اتصال حتى لو أُغلقت الصفحة، نزّل نسخة منه واحفظها على جهازك.</p>
+    <button class="b" id="dlApp">⬇️ تنزيل Magori3o كملف</button></div>
+  <div class="card"><h2>نسخ احتياطي</h2>
+    <div class="row"><button class="g" id="exp">تصدير الذاكرة</button>
+    <label class="g" style="cursor:pointer">استيراد ذاكرة<input type="file" id="imp" accept=".json" class="hide"></label></div></div>
+  <div class="card"><h2>الإعدادات</h2>
+    <div class="row"><button class="g" id="theme">تبديل الوضع الليلي</button><button class="g" id="wipe" style="color:#d33">حذف كل شيء</button></div></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let items=[],mem=false,db=null,imgData=null;
+const STOP=new Set("ما من في على هو هي عن هل كيف ماذا لماذا متي اين الي ان او مع هذا هذه ذلك كان يكون لي لك انا انت اخبرني قل the is a an of to and in what who how why where when are was do does tell me about".split(" "));
+function norm(s){return s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}
+function tok(s){return norm(s).split(/[^a-z0-9\u0600-\u06FF\u0750-\u077F]+/).filter(w=>w.length>1).map(w=>w.length>4&&w.startsWith("وال")?w.slice(3):w.length>3&&w.startsWith("ال")?w.slice(2):w).filter(w=>!STOP.has(w))}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- storage ---------- */
+function open(){return new Promise((res,rej)=>{try{const r=indexedDB.open("magori3o",1);r.onupgradeneeded=()=>r.result.createObjectStore("items",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej()}catch(e){rej(e)}})}
+async function init(){try{db=await open();items=await new Promise(r=>{const q=db.transaction("items").objectStore("items").getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])})}catch(e){mem=true}stats();renderList();greet()}
+function put(it){items.push(it);if(db)try{db.transaction("items","readwrite").objectStore("items").put(it)}catch(e){}}
+function del(id){items=items.filter(i=>i.id!==id);if(db)try{db.transaction("items","readwrite").objectStore("items").delete(id)}catch(e){}}
+function wipeAll(){items=[];if(db)try{db.transaction("items","readwrite").objectStore("items").clear()}catch(e){}}
+
+/* ---------- ui ---------- */
+$("#nav").onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$("nav button").forEach(b=>b.classList.toggle("on",b===e.target));$$("main section").forEach(s=>s.classList.toggle("hide",s.id!==t));if(t==="lib")renderList();if(t==="tools")stats()};
+function net(){const on=navigator.onLine;$("#net").classList.toggle("off",!on);$("#netT").textContent=on?"متصل – وقت التعليم":"بدون إنترنت – أعمل من ذاكرتي"}
+addEventListener("online",net);addEventListener("offline",net);net();
+function say(h,who){const d=document.createElement("div");d.className="m "+(who||"");d.innerHTML=h;$("#log").appendChild(d);d.scrollIntoView({block:"end",behavior:"smooth"});return d}
+function greet(){say(items.length?`أهلاً، أنا <b>Magori3o</b>. في ذاكرتي ${items.length} معلومة. اسألني، أعمل بدون إنترنت.`:"أهلاً، أنا <b>Magori3o</b>. ذاكرتي فارغة بعد. اذهب إلى «علّمني» وأعطني نصوصاً وصوراً، ثم اسألني في أي وقت حتى بلا إنترنت.")}
+function flash(t){$("#msg").textContent=t;setTimeout(()=>$("#msg").textContent="",3500)}
+function stats(){$("#sN").textContent=items.filter(i=>i.type==="text").length;$("#sI").textContent=items.filter(i=>i.type==="image").length;$("#sW").textContent=items.reduce((a,i)=>a+tok(i.content).length,0)}
+
+/* ---------- teach ---------- */
+function mk(type,title,content,tags,img){return{id:Date.now()+"-"+Math.random().toString(36).slice(2,6),type,title,content,tags:tags||[],img:img||null,at:Date.now()}}
+$("#addT").onclick=()=>{const c=$("#tc").value.trim();if(!c)return flash("اكتب نصاً أولاً");put(mk("text",$("#tt").value.trim()||c.slice(0,30),c,$("#tg").value.split(/[,،]/).map(s=>s.trim()).filter(Boolean)));["#tt","#tc","#tg"].forEach(s=>$(s).value="");flash("تعلّمت! ✔️");stats()};
+$("#fl").onchange=async e=>{for(const f of e.target.files){const t=await f.text();put(mk("text",f.name,t.slice(0,200000),["ملف"]))}e.target.value="";flash("تم تعلّم الملفات ✔️");stats()};
+$("#im").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL("image/jpeg",.8);$("#imN").textContent=f.name;if(!$("#it").value)$("#it").value=f.name.replace(/\.\w+$/,"")};im.src=r.result};r.readAsDataURL(f)};
+$("#addI").onclick=()=>{if(!imgData)return flash("اختر صورة أولاً");const d=$("#id").value.trim();if(!d)return flash("أضف وصفاً كي أتعرف عليها");put(mk("image",$("#it").value.trim()||"صورة",d,[],imgData));imgData=null;["#it","#id"].forEach(s=>$(s).value="");$("#imN").textContent="لم تُختر صورة";flash("حفظت الصورة ✔️");stats()};
+
+/* ---------- retrieval ---------- */
+function search(q){const qt=[...new Set(tok(q))];if(!qt.length)return[];const N=items.length,docs=items.map(i=>({i,t:tok(i.title),g:tok(i.tags.join(" ")),c:tok(i.content)}));
+const idf=w=>Math.log(1+N/(1+docs.filter(d=>d.c.includes(w)||d.t.includes(w)).length));
+return docs.map(d=>{let s=0,hit=0;for(const w of qt){const tf=d.c.filter(x=>x===w).length,m=tf+(d.t.includes(w)?3:0)+(d.g.includes(w)?2:0);if(m){hit++;s+=idf(w)*(1+Math.log(1+m))}}return{i:d.i,s:s*(hit/qt.length),hit}}).filter(r=>r.hit).sort((a,b)=>b.s-a.s).slice(0,3)}
+function best(text,qt){const ss=text.split(/(?<=[.!؟?۔\n])\s+/).map(s=>s.trim()).filter(Boolean);const sc=ss.map((s,k)=>({s,k,v:qt.filter(w=>tok(s).includes(w)).length}));const top=sc.filter(x=>x.v).sort((a,b)=>b.v-a.v).slice(0,2).sort((a,b)=>a.k-b.k).map(x=>x.s);return top.length?top.join(" "):text.slice(0,220)}
+function ask(q){say(esc(q),"u");if(!items.length)return say("ذاكرتي فارغة. علّمني أولاً من تبويب «علّمني».");
+const r=search(q);if(!r.length)return say("لا أملك معلومة عن هذا في ذاكرتي بعد. علّمني إياها عندما يتوفر لديك إنترنت أو في أي وقت.");
+const qt=[...new Set(tok(q))],top=r[0].s;let h="";
+r.filter((x,k)=>k===0||x.s>top*.45).forEach((x,k)=>{h+=`<div style="${k?"margin-top:10px":""}">${k?`<b>${esc(x.i.title)}:</b> `:""}${esc(best(x.i.content,qt))}${x.i.img?`<br><img src="${x.i.img}" alt="${esc(x.i.title)}">`:""}</div>`});
+const conf=Math.min(99,Math.round(40+r[0].hit/qt.length*55));
+say(h+`<small>المصدر: ${r.filter((x,k)=>k===0||x.s>top*.45).map(x=>esc(x.i.title)).join("، ")} · ثقة تقريبية ${conf}%</small>`)}
+$("#go").onclick=()=>{const v=$("#q").value.trim();if(v){$("#q").value="";ask(v)}};
+$("#q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#go").click()}};
+$("#rnd").onclick=()=>{if(!items.length)return say("لا شيء لأعرضه بعد.");const i=items[Math.floor(Math.random()*items.length)];say(`<b>${esc(i.title)}</b><br>${esc(i.content.slice(0,300))}${i.img?`<br><img src="${i.img}" alt="">`:""}`)};
+$("#quiz").onclick=()=>{if(!items.length)return say("علّمني شيئاً أولاً لأختبرك.");const i=items[Math.floor(Math.random()*items.length)];const d=say(`🎯 ماذا تتذكر عن: <b>${esc(i.title)}</b>؟<br><button class="g" style="margin-top:8px">أظهر الجواب</button>`);d.querySelector("button").onclick=e=>{e.target.outerHTML=`<div style="margin-top:8px">${esc(i.content.slice(0,300))}</div>`}};
+$("#clr").onclick=()=>{$("#log").innerHTML="";greet()};
+
+/* ---------- library ---------- */
+function renderList(){const f=norm($("#fs").value),L=$("#list");const v=items.filter(i=>!f||norm(i.title+" "+i.content+" "+i.tags.join(" ")).includes(f)).sort((a,b)=>b.at-a.at);
+L.innerHTML=v.length?"":'<p class="hint">لا شيء هنا بعد.</p>';
+v.forEach(i=>{const d=document.createElement("div");d.className="it";d.innerHTML=`<div><b>${i.type==="image"?"🖼️ ":""}${esc(i.title)}</b><div class="hint">${esc(i.content.slice(0,110))}${i.content.length>110?"…":""}</div>${i.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${i.img?`<br><img src="${i.img}" alt="">`:""}</div><button class="g">حذف</button>`;d.querySelector("button").onclick=()=>{del(i.id);renderList();stats()};L.appendChild(d)})}
+$("#fs").oninput=renderList;
+
+/* ---------- tools ---------- */
+function save(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$("#exp").onclick=()=>save("magori3o-memory.json",JSON.stringify(items),"application/json");
+$("#imp").onchange=async e=>{try{const a=JSON.parse(await e.target.files[0].text());a.forEach(i=>{if(i&&i.id&&!items.some(x=>x.id===i.id))put(i)});stats();renderList();say("استوردت الذاكرة ✔️")}catch(x){say("الملف غير صالح.")}e.target.value=""};
+$("#dlApp").onclick=()=>save("Magori3o.html","<!DOCTYPE html>"+document.documentElement.outerHTML,"text/html");
+$("#theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+$("#wipe").onclick=()=>{if(confirm("حذف كل ما تعلمته؟")){wipeAll();renderList();stats()}};
+init();
+</script>
+</body>
+</html>
